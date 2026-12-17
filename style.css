@@ -1238,3 +1238,90 @@ main { min-height: 65vh; }
   .modal-content { width: 94%; }
   .modal-content iframe { height: auto; aspect-ratio: 16 / 9; }
 }
+
+
+/* ==========================================================
+   VEENADEV — CORRECTION NAVIGATION MOBILE (17/12/2026)
+   Priorite sur les anciennes regles .topnav nav sous 1050px.
+   ========================================================== */
+@media (max-width: 1000px) {
+  .topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 0;
+    z-index: 1000;
+  }
+
+  .topnav .nav-shell {
+    position: relative;
+    flex-wrap: nowrap;
+    min-height: 76px;
+    padding: 10px 18px;
+    gap: 12px;
+  }
+
+  .topnav .mobile-toggle {
+    display: block;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .topnav .lang-switch {
+    margin-left: 0;
+    white-space: nowrap;
+  }
+
+  /* Important : specifique pour neutraliser .topnav nav {display:flex}. */
+  .topnav nav.site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    background: rgba(4, 7, 13, .98);
+    border: 1px solid rgba(80, 150, 255, .32);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .65);
+  }
+
+  .topnav nav.site-nav.is-open {
+    display: flex;
+  }
+
+  .topnav nav.site-nav > a,
+  .topnav nav.site-nav .dropdown-toggle {
+    width: 100%;
+    margin: 0;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  .topnav nav.site-nav .nav-dropdown {
+    width: 100%;
+  }
+
+  .topnav nav.site-nav .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    box-shadow: none;
+  }
+
+  .hero-video {
+    max-width: 95vw;
+    height: auto;
+  }
+}
